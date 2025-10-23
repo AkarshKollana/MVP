@@ -1,10 +1,18 @@
 import React from 'react';
 import { View, Text, StyleSheet, Button } from 'react-native';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-export default function LoginScreen({ navigation }: any) {
+type RootStackParamList = {
+    VideoUpload: undefined;
+    VideoList: undefined;
+};
+
+type Props = NativeStackScreenProps<RootStackParamList, 'VideoUpload'>;
+
+export default function VideoUploadScreen({ navigation }: Props) {
     return (
         <View style={styles.container}>
-            <Text style={styles.text}>Login Screen</Text>
+            <Text style={styles.text}>Video Upload Screen</Text>
             <Button title="Continue" onPress={() => navigation.navigate('VideoList')} />
         </View>
     );

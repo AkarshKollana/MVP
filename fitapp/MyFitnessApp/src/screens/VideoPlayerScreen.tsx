@@ -1,8 +1,16 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import Video from 'react-native-video';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-export default function VideoPlayerScreen({ route }: any) {
+type RootStackParamList = {
+    VideoPlayerScreen: { url: string; title?: string };
+    // ...other screens
+};
+
+type Props = NativeStackScreenProps<RootStackParamList, 'VideoPlayerScreen'>;
+
+export default function VideoPlayerScreen({ route }: Props) {
     const { url, title } = route.params || { url: null, title: 'Video' };
 
     if (!url) {
