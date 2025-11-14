@@ -6,7 +6,7 @@ type RootStackParamList = {
     Login: undefined;
     VideoList: { userType: string };
     VideoPlayerScreen: { url: string; title?: string };
-    VideoUpload: undefined;
+    VideoUpload: { userType: string };
     Nutrition: undefined;
 };
 
@@ -45,7 +45,7 @@ export default function VideoListScreen({ navigation, route }: Props) {
                 <View style={styles.buttonContainer}>
                     <Button
                         title="Upload Exercise"
-                        onPress={() => navigation.navigate("VideoUpload")}
+                        onPress={() => navigation.navigate("VideoUpload", { userType })}
                     />
                 </View>
             )}
